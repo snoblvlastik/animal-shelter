@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Add Animal</title>
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+
+    {% if request.query_params.get("error") == "invalid_age" %}
+    <div class="error-box">Age must be a positive number.</div>
+    {% elif request.query_params.get("error") == "insert_failed" %}
+    <div class="error-box">Failed to create animal. Please try again.</div>
+    {% endif %}
+
+    <h1 class="section-title">Add new animal</h1>
+
+    <form class="card" method="post" action="/animals-page/add" enctype="multipart/form-data">
+        <label>Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Species:</label>
+        <select name="species_id" required>
+            {% for s in species %}
+                <option value="{{ s.id }}">{{ s.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Age:</label>
+        <input type="number" name="age" min="0">
+
+        <label>Sex:</label>
+        <select name="sex" required>
+            <option value="unknown">Unknown</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+        </select>
+
+        <label>Date of arrival:</label>
+        <input type="date" name="date_of_arrival">
+
+        <label>Description:</label>
+        <textarea name="description" rows="4"></textarea>
+
+        <label>Photos:</label>
+        <input type="file" name="photos" multiple>
+
+        <button class="btn-primary">Add animal</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Register</title>
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+    {% if request.query_params.get("error") == "email_already_registered" %}
+    <div class="error-box">This email is already registered by someone else.</div>
+    {% endif %}
+    <h1 class="section-title">Register</h1>
+
+    <form class="card" method="post" action="/register">
+
+        <label>First name:</label>
+        <input type="text" name="name" required>
+
+        <label>Surname:</label>
+        <input type="text" name="surname" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <label>Phone:</label>
+        <input type="text" name="phone" required>
+
+        <label>Password:</label>
+        <input type="password" name="password" required>
+
+        <button class="btn-primary">Register</button>
+    </form>
+</div>
+
+</body>
+</html>

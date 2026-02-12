@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ animal.name }} - Animal detail</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+
+    {% if request.query_params.get("error") == "has_pending_requests" %}
+    <div class="error-box">Cannot delete animal with pending adoption requests.</div>
+    {% elif request.query_params.get("error") == "has_been_approved" %}
+    <div class="error-box">This animal already has an approved adoption request.</div>
+    {% elif request.query_params.get("error") == "already_applied" %}
+    <div class="error-box">You already have an active request for this animal.</div>
+    {% endif %}
+
+    <h1 class="section-title">{{ animal.name }}</h1>
+
+    <div class="card">
+
+        {# Hlavní fotka (primární nebo první v seznamu) #}
+        {% if photos and photos|length > 0 %}
+              {% set main = photos[0] %}
+              {% for p in photos %}
+                {% if p.is_primary == 1 %}
+                  {% set main = p %}
+                {% endif %}
+              {% endfor %}
+
+                <div class="animal-detail-photo">
+                  <div class="crop">
+                    <img src="{{ main.url }}" alt="{{ animal.name }} photo">
+                  </div>
+                </div>
+        {% endif %}
+
+        <p><b>Species:</b> {{ animal.species_name }}</p>
+        <p><b>Age:</b> {{ animal.age }}</p>
+        <p><b>Sex:</b> {{ animal.sex }}</p>
+        <p><b>Date of arrival:</b>
+            {{ animal.date_of_arrival[8:10] }}.
+            {{ animal.date_of_arrival[5:7] }}.
+            {{ animal.date_of_arrival[0:4] }}
+        </p>
+
+        <p style="margin-top:12px;">{{ animal.description }}</p>
+
+        {# galerie fotek #}
+        {% if photos and photos|length > 1 %}
+            <div style="margin-top:20px; display:flex; flex-wrap:wrap; gap:10px;">
+                {% for p in photos %}
+                    <img src="{{ p.url }}" alt="photo"
+                         style="width:110px; height:80px; object-fit:cover; border-radius:4px;">
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if user and user.role == "applicant" %}
+        <div style="margin-top:30px;">
+            <h2>Adopt this animal</h2>
+            <form method="post" action="/animals-page/{{ animal.id }}/request">
+                <input type="hidden" name="animal_id" value="{{ animal.id }}">
+                <textarea name="note" rows="4"
+                          placeholder="Write your adoption note (why do you want to adopt this animal?)"></textarea>
+                <button class="btn-primary">Send adoption request</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+
+        {% if user and user.role in ["admin", "worker"] %}
+        <div class="card">
+            <h2>Delete animal</h2>
+            <form method="post" action="/animals-page/{{ animal.id }}/delete"
+                    onsubmit="return confirm('Are you sure?');">
+                <button class="btn-danger">Delete animal</button>
+            </form>
+        </div>
+        {% endif %}
+
+</div>
+
+</body>
+</html>

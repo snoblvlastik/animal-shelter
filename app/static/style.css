@@ -1,0 +1,206 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    background: #f1f0e8;
+    color: #2c2c2c;
+    line-height: 1.6;
+}
+
+.navbar {
+    width: 100%;
+    background: #52796f;
+    padding: 12px 25px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-btn {
+    padding: 6px 16px;
+    border: 2px solid white;
+    border-radius: 6px;
+    background: transparent;
+    font-weight: bold;
+}
+
+.nav-btn:hover {
+    background: white;
+    color: #52796f;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 80px;
+    width: auto;
+    display: block;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 25px;
+    padding: 10px;
+    border: 2px solid #52796f;
+    display: inline-block;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    border: 1px solid #ccc;
+}
+
+form input, form select, form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    margin-bottom: 18px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+button {
+    padding: 12px 18px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: white;
+    color: white;
+}
+
+.btn-danger {
+    background: #c1121f;
+    color: white;
+}
+
+
+
+.animals-grid {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    justify-items: center;
+}
+
+.animal-card {
+    max-width: 320px;
+    width: 100%;
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    text-align: center;
+}
+
+.crop {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.crop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.animal-detail-photo {
+    max-width: 420px;
+    margin: 0 auto 20px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table {
+    min-width: 600px;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th, .table td {
+    padding: 12px;
+    border-bottom: 1px solid #ccc;
+}
+
+.table th {
+    background: #e6e4da;
+    text-align: left;
+}
+
+.error-box {
+    background: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-weight: bold;
+}
+
+
+
+/* Mobilni zar */
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .nav-left, .nav-right {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .section-title {
+        font-size: 22px;
+    }
+}

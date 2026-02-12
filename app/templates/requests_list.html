@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>All Requests</title>
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+    {% if request.query_params.get("error") == "request_not_found" %}
+    <div class="error-box">Request not found.</div>
+    {% elif request.query_params.get("error") == "forbidden" %}
+    <div class="error-box">You are not allowed to access this request.</div>
+    {% endif %}
+
+    <h1 class="section-title">Adoption Requests</h1>
+
+    <form class="card" method="get">
+        <label>Filter by status:</label>
+
+        <select name="status">
+            <option value="">All</option>
+            <option value="pending" {% if selected_status == pending %}selected{% endif %}>Pending</option>
+            <option value="approved" {% if selected_status == approved %}selected{% endif %}>Approved</option>
+            <option value="rejected" {% if selected_status == rejected %}selected{% endif %}>Rejected</option>
+        </select>
+
+        <button class="btn-primary">Apply</button>
+    </form>
+
+    <div class="table-wrapper">
+    <table class="table">
+        <tr>
+            <th>#</th>
+            <th>User</th>
+            <th>Animal</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Detail</th>
+        </tr>
+
+        {% for r in requests %}
+        <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.user_name }} {{ r.user_surname }}</td>
+            <td>{{ r.animal_name }}</td>
+            <td>{{ r.status }}</td>
+            <td>
+                {{ r.created_at[8:10] }}.
+                {{ r.created_at[5:7] }}.
+                {{ r.created_at[0:4] }}
+                {{ r.created_at[11:16] }}
+            </td>
+            <td><a href="/requests-page/{{ r.id }}">Open</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    </div>
+</div>
+
+</body>
+</html>

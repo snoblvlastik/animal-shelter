@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>User {{ detail_user.id }}</title>
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+
+    {% if request.query_params.get("error") == "has_active_requests" %}
+    <div class="error-box">Cannot delete user who has active adoption requests.</div>
+    {% elif request.query_params.get("error") == "cannot_change_self" %}
+    <div class="error-box">You cannot change your own role.</div>
+    {% elif request.query_params.get("error") == "invalid_role" %}
+    <div class="error-box">Invalid role selected.</div>
+    {% endif %}
+
+
+    <h1 class="section-title">User #{{ detail_user.id }}</h1>
+
+    <div class="card">
+        <p><b>Name:</b> {{ detail_user.name }} {{ detail_user.surname }}</p>
+        <p><b>Email:</b> {{ detail_user.email }}</p>
+        <p><b>Phone:</b> {{ detail_user.phone }}</p>
+        <p><b>Role:</b> {{ detail_user.role }}</p>
+    </div>
+
+    {% if user and user.role == "admin" and user.id != detail_user.id %}
+    <div class="card">
+
+        <h2>Change role</h2>
+
+        <form method="post" action="/users-page/{{ detail_user.id }}/role">
+            <label>Role:</label>
+            <select name="new_role" required>
+                <option value="applicant" {% if detail_user.role == applicant %}selected{% endif %}>Applicant</option>
+                <option value="worker" {% if detail_user.role == worker %}selected{% endif %}>Worker</option>
+                <option value="admin" {% if detail_user.role == admin %}selected{% endif %}>Admin</option>
+            </select>
+
+            <button class="btn-primary">Update Role</button>
+        </form>
+    </div>
+    {% endif %}
+
+    {% if user and user.role == "admin" and user.id != detail_user.id %}
+        <div class="card">
+            <h2>Delete user</h2>
+            <form method="post" action="/users-page/{{ detail_user.id }}/delete"
+                    onsubmit="return confirm('Are you sure?');">
+                <button class="btn-danger">Delete user</button>
+            </form>
+        </div>
+    {% endif %}
+
+
+</div>
+
+</body>
+</html>

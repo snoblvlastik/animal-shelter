@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Profile</title>
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+    {% if request.query_params.get("error") == "forbidden" %}
+    <div class="error-box">You can only delete your own account.</div>
+    {% elif request.query_params.get("error") == "cannot_delete_role" %}
+    <div class="error-box">Only applicant accounts can be deleted.</div>
+    {% endif %}
+
+    <h1 class="section-title">My Profile</h1>
+
+    <div class="card">
+        <p><b>Name:</b> {{ user.name }} {{ user.surname }}</p>
+        <p><b>Email:</b> {{ user.email }}</p>
+        <p><b>Phone:</b> {{ user.phone }}</p>
+        <p><b>Role:</b> {{ user.role }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Update profile</h2>
+        <form method="post" action="/profile">
+            <label>First name:</label>
+            <input type="text" name="name" value="{{ user.name }}" required>
+
+            <label>Surname:</label>
+            <input type="text" name="surname" value="{{ user.surname }}" required>
+
+            <label>Phone:</label>
+            <input type="text" name="phone" value="{{ user.phone }}" required>
+
+            <button class="btn-primary">Save changes</button>
+        </form>
+    </div>
+
+    {% if user and user.role == "applicant" %}
+        <div class="card">
+            <h2>Delete my profile</h2>
+            <form method="post" action="/profile/delete"
+                onsubmit="return confirm('Are you sure?');">
+            <button class="btn-danger">Delete my account</button>
+            </form>
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

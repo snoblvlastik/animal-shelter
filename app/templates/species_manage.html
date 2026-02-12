@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Species Management</title>
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+    {% if request.query_params.get("error") == "species_exists" %}
+    <div class="error-box">Species with this name already exists.</div>
+    {% elif request.query_params.get("error") == "species_in_use" %}
+    <div class="error-box">Cannot delete species that is used by animals.</div>
+    {% elif request.query_params.get("error") == "species_not_found" %}
+    <div class="error-box">Species not found.</div>
+    {% endif %}
+
+
+    <h1 class="section-title">Species management</h1>
+
+    <div class="card">
+        <h2>Add new species</h2>
+        <form method="post" action="/species-page/add">
+            <label>Name:</label>
+            <input type="text" name="name" required>
+            <button class="btn-primary">Add species</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Existing species</h2>
+        <div class="table-wrapper">
+        <table class="table">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Action</th>
+            </tr>
+            {% for s in species %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.name }}</td>
+                <td>
+                    <form method="post" action="/species-page/{{ s.id }}/delete"
+                            onsubmit="return confirm('Are you sure?');">
+                        <button class="btn-danger">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

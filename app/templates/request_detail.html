@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Request {{ r.id }}</title>
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+    {% if request.query_params.get("error") == "already_approved" %}
+    <div class="error-box">This request is already approved.</div>
+    {% elif request.query_params.get("error") == "not_pending" %}
+    <div class="error-box">Only pending requests can be modified.</div>
+    {% elif request.query_params.get("error") == "animal_already_adopted" %}
+    <div class="error-box">This animal already has an approved adoption.</div>
+    {% endif %}
+
+    <h1 class="section-title">Request #{{ r.id }}</h1>
+
+    <div class="card">
+
+        <p><b>User:</b> {{ r.user_name }} {{ r.user_surname }}</p>
+        <p><b>Animal:</b> {{ r.animal_name }}</p>
+        <p><b>Status:</b> {{ r.status }}</p>
+        <p><b>Note:</b> {{ r.note }}</p>
+        <p><b>Date:</b>
+            {{ r.created_at[8:10] }}.
+            {{ r.created_at[5:7] }}.
+            {{ r.created_at[0:4] }}
+            {{ r.created_at[11:16] }}
+        </p>
+
+        {% if user.role in ["admin", "worker"] and r.status == "pending" %}
+        <form method="post" action="/requests-page/{{ r.id }}/approve">
+            <button class="btn-primary" style="margin-bottom: 20px">Approve</button>
+        </form>
+
+        <form method="post" action="/requests-page/{{ r.id }}/reject">
+            <button class="btn-danger">Reject</button>
+        </form>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

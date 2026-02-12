@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Animals</title>
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+    {% if request.query_params.get("error") == "animal_not_found" %}
+    <div class="error-box">Animal not found.</div>
+    {% endif %}
+
+    <h1 class="section-title">Animals</h1>
+
+    <form class="card" method="get">
+        <label>Filter by species:</label>
+        <select name="species">
+            <option value="">All species</option>
+            {% for s in species %}
+                <option value="{{ s.id }}"
+                    {% if selected_species is not none and selected_species == s.id %}selected{% endif %}>
+                    {{ s.name }}
+                </option>
+            {% endfor %}
+        </select>
+        <button class="btn-primary">Apply</button>
+    </form>
+
+    {% if user and user.role in ["admin", "worker"] %}
+    <form action="/animals-page/add" method="get">
+        <button class="btn-primary" style="margin-bottom: 20px">Add new animal</button>
+    </form>
+    {% endif %}
+    <div class="animals-wrapper">
+        <div class="animals-grid">
+            {% for a in animals %}
+            <div class="animal-card">
+                <div class="crop">
+                    <img src="{{ a.photo_url if a.photo_url else '/static/AS_Logo2.png' }}">
+                </div>
+                <h3>{{ a.name }}</h3>
+                <p><b>Species:</b> {{ a.species_name }}</p>
+                <p><b>Age:</b> {{ a.age }}</p>
+                <form action="/animals-page/{{ a.id }}" method="get">
+                    <button class="btn-primary">Detail</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

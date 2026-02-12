@@ -1,0 +1,36 @@
+<div class="navbar">
+    <div class="nav-left">
+        <a href="/index" class="logo">
+            <img src="/static/AS_Logo2.png" alt="Animal Shelter Logo">
+        </a>
+
+        <a href="/animals-page">Animals</a>
+
+        {% if user %}
+            {% if user.role in "applicant" %}
+                <a href="/my-requests">My Requests</a>
+            {% endif %}
+            <a href="/profile">Profile</a>
+
+            {% if user.role in ["admin", "worker"] %}
+                <a href="/requests-page">All Requests</a>
+                <a href="/species-page">Manage species</a>
+            {% endif %}
+
+            {% if user.role == "admin" %}
+                <a href="/users-page">Users</a>
+            {% endif %}
+        {% endif %}
+    </div>
+
+    <div class="nav-right">
+        {% if user %}
+            <form method="post" action="/logout">
+                <button class="nav-btn">Logout</button>
+            </form>
+        {% else %}
+            <a class="nav-btn" href="/register">Sign Up</a>
+            <a class="nav-btn" href="/login">Login</a>
+        {% endif %}
+    </div>
+</div>

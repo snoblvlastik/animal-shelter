@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>My Requests</title>
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+    {% if request.query_params.get("error") == "request_not_found" %}
+    <div class="error-box">Request not found.</div>
+    {% elif request.query_params.get("error") == "forbidden" %}
+    <div class="error-box">You cannot cancel another user's request.</div>
+    {% elif request.query_params.get("error") == "not_pending" %}
+    <div class="error-box">Only pending requests can be cancelled.</div>
+    {% endif %}
+
+    <h1 class="section-title">My Adoption Requests</h1>
+
+    <div class="table-wrapper">
+    <table class="table">
+        <tr>
+            <th>Animal</th>
+            <th>Note</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for r in requests %}
+        <tr>
+            <td>{{ r.animal_name }}</td>
+            <td>{{ r.note }}</td>
+            <td>{{ r.status }}</td>
+            <td>
+                {{ r.created_at[8:10] }}.
+                {{ r.created_at[5:7] }}.
+                {{ r.created_at[0:4] }}
+                {{ r.created_at[11:16] }}
+            </td>
+            <td>
+                {% if r.status == "pending" %}
+                <form method="post" action="/my-requests/{{ r.id }}/cancel">
+                    <button style="background:#c0392b; padding:6px 10px; border-radius:4px;">
+                        Cancel
+                    </button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    </div>
+</div>
+
+</body>
+</html>

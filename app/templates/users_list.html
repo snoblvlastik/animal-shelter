@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Users</title>
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+    <h1 class="section-title">Users</h1>
+
+    <form class="card" method="get">
+        <label>Filter by role:</label>
+
+        <select name="role">
+            <option value="">All</option>
+            <option value="applicant" {% if selected_role == applicant %}selected{% endif %}>Applicant</option>
+            <option value="worker" {% if selected_role == worker %}selected{% endif %}>Worker</option>
+            <option value="admin" {% if selected_role == admin %}selected{% endif %}>Admin</option>
+        </select>
+
+        <button class="btn-primary">Apply</button>
+    </form>
+
+    {% if request.query_params.get("error") == "forbidden" %}
+    <div class="error-box">You are not allowed to access this user.</div>
+    {% elif request.query_params.get("error") == "user_not_found" %}
+    <div class="error-box">User not found.</div>
+    {% endif %}
+
+    <div class="table-wrapper">
+        <table class="table">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Detail</th>
+            </tr>
+
+            {% for u in users %}
+            <tr>
+                <td>{{ u.id }}</td>
+                <td>{{ u.name }} {{ u.surname }}</td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.role }}</td>
+                <td><a href="/users-page/{{ u.id }}">Open</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
